@@ -12,6 +12,7 @@ concurrency:
 jobs:
   ruff-check:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
 
     strategy:
       matrix:
@@ -39,6 +40,7 @@ jobs:
   uv-check:
     name: uv-check (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
@@ -74,11 +76,11 @@ jobs:
               echo "Error: pylock.toml is out of sync with uv.lock. Please run 'uv export --output-file=pylock.toml --all-extras --locked'."
               git diff -- pylock.toml
               exit 1
-          fi
 
   mypy-check:
     name: mypy-check (${{ matrix.os }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
 
     strategy:
       fail-fast: false
